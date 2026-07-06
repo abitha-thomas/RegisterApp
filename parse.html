@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Registration Form</h1>
+    <input type="text" id="name" placeholder="Enter your Name">
+    <input type="email" id="mail" placeholder="Enter Your email">
+    <input type="password" id="pass" placeholder="password">
+    <button id="saveBtn">register</button>
+    <button id="clrbtn">Clear</button>
+    <hr>
+    <h2>Registration form</h2>
+    <div id="users"></div>
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("mail");
+        const password = document.getElementById("pass")
+        const saveBtn = document.getElementById("saveBtn");
+        const clrbtn = document.getElementById("clrbtn");
+        const user = document.getElementById("users");
+        let arrUser=[];
+
+        saveBtn.addEventListener('click',(e)=>{
+            e.preventDefault();
+            let users= {
+                name:nameInput.value,
+                email:emailInput.value,
+                password:password.value
+            };
+            arrUser.push(users);
+            localStorage.setItem('users',JSON.stringify(arrUser));
+            nameInput.value="";
+            emailInput.value="";
+            password.value="";
+        });
+
+        
+
+         
+
+
+    </script>
+</body>
+
+</html>
